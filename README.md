@@ -5,7 +5,7 @@ route: from an app-menu tile, or from a star key. Made for the
 **Hyundai Ioniq 6 (CEEV) on 260903**, and offered on the other E-GMP head units HMG-API
 maps (Ioniq 5 `NEEV`/`NEEV23`/`NEEV23SE`, EV6 `CVEV`).
 
-> You use it at your own risk. Not affiliated with HMG.
+> **Disclaimer:** manual_precondition is not affiliated with HMG, NEMESIS, or HMG-API. You use it at your own risk.
 
 ## How it works
 
@@ -45,20 +45,6 @@ Setting *Notices* turns those off.
 **The first Start:** HMG-API puts a question on screen asking whether this mod may use
 `conditioning`. Allow it, then start again.
 
-## Before you rely on it
-
-Open the screen with the car in READY. "Battery Conditioning (EV settings)" should say **On**. Or check over adb:
-
-```sh
-hmgapid vehicle hv.ready hv.conditioning hv.battery_temp_min hv.conditioning_active
-hmgapid vehicle-do conditioning start      # as the owner: no mod needed
-hmgapid vehicle conditioning.state         # waiting, then active within about a minute
-hmgapid vehicle-do conditioning stop
-```
-
-`hv.conditioning` must read `2`. `hv.battery_temp_min` should be under 20 °C. A warm pack is
-the most common reason the car doesn't heat.
-
 ## Layout
 
 ```
@@ -68,6 +54,7 @@ manual-precondition/
   icons/              the tile in the stock style (as HMG-API's tools/mkicon.sh makes it)
   test.sh             off-car test (the CI runs it)
   app/                the APK: AndroidManifest.xml, res/, java/dev/manualprecond/
+    FitFrame          frame for proper UI scaling and button sizing
     MainActivity      the screen
     ToggleReceiver    start/stop from a button or the star key menu
     WatchService      the notices after a start
