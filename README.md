@@ -5,8 +5,6 @@ route: from an app-menu tile, or from a star key. Made for the
 **Hyundai Ioniq 6 (CEEV) on 260903**, and offered on the other E-GMP head units HMG-API
 maps (Ioniq 5 `NEEV`/`NEEV23`/`NEEV23SE`, EV6 `CVEV`).
 
-> **NOT FULLY TESTED.** The app compiles against Android 4.4 (API 19) and the mod
-> validates against HMG-API's rules, but hasn't been extensively tested. BMS preconditioning not confirmed.
 > You use it at your own risk. Not affiliated with HMG.
 
 ## How it works
@@ -75,14 +73,6 @@ manual-precondition/
     WatchService      the notices after a start
     Precond           the HMG-API calls
 ```
-
-## Things to check in the car
-
-- **Is activation reported?** On 260903, see whether `active` arrives and the car's battery
-  icon shows conditioning.
-- **The start/stop broadcast** (`dev.manualprecond.TOGGLE`) is open to other apps on the head
-  unit, because the star key menu sends it without a target. HMG-API's checks apply to every
-  start whoever sends it, and HMG-API logs each command with the mod that sent it.
 
 ## Credits
 
