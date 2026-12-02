@@ -45,6 +45,9 @@ Setting *Notices* turns those off.
 **The first Start:** HMG-API puts a question on screen asking whether this mod may use
 `conditioning`. Allow it, then start again.
 
+## Android Auto Routing Condition Interruption
+When starting a route through Android Auto, manual_precondition's command is interrupted and conditioning is stopped. As a workaround, enable the setting *“Start again when a route cancels it”*. This toggle resends the battery conditioning request given that all requirements for it are still satisfied (see checks). Enable this if Android Auto disables conditioning for you, and you aren't using a package for automatic guidance-based conditioning (i.e. egmp-aa-ev).
+
 ## Layout
 
 ```
